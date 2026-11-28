@@ -34,3 +34,5 @@ class ScreenViewMode{
 let  ViewModel:ScreenViewModel=ScreenViewModel(title:"screen 1",showButton:true)
 ViewModel.showButton=false
 
+ViewModel.hideButton()
+viewModel.UpdateShowButton(newValue:false)

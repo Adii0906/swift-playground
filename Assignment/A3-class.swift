@@ -25,9 +25,12 @@ class ProfileCard{
     func NormalUser()->Bool{
         normaluser=false
     }
+
+    
 }
 
 let Card: ProfileCard=ProfileCard(firstname="Elliot",lastName="Alderson",Phoneno:1232121,userispermium:true)
 
 Card.firstName()
 Card.NormalUser=true
+

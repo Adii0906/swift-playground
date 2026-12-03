@@ -31,6 +31,8 @@ struct MovieManager{
     mutating func updateMovie3(newValue:Bool){
         movie3.updateFav(newValue: newValue)
     }
+
+    
 }
 
 

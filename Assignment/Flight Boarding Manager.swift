@@ -21,65 +21,129 @@
 
 import Foundation
 
-struct Passengers {
+struct Passenger {
     let name: String
     let seatNumber: String
     let boardingGroup: Int
-    let hasBoarded: Bool
+    var hasBoarded: Bool
+
+    init(
+        name: String,
+        seatNumber: String,
+        boardingGroup: Int,
+        hasBoarded: Bool = false
+    ) {
+        self.name = name
+        self.seatNumber = seatNumber
+        self.boardingGroup = boardingGroup
+        self.hasBoarded = hasBoarded
+    }
 }
+
+typealias Passengers = Passenger
 
 class Flight {
     let flightNumber: String
     let destination: String
-    let passengers: [Passengers]
+    private(set) var passengers: [Passenger]
 
-    init(flightNumber: String, destination: String, passengers: Passengers) {
+    init(
+        flightNumber: String,
+        destination: String,
+        passengers: [Passenger] = []
+    ) {
         self.flightNumber = flightNumber
         self.destination = destination
         self.passengers = passengers
+    }
 
-        // ADD THE PASSENGERS
-        // TODO: Implement passenger creation and storage.
+    convenience init(
+        flightNumber: String,
+        destination: String,
+        passengers passenger: Passenger
+    ) {
+        self.init(
+            flightNumber: flightNumber,
+            destination: destination,
+            passengers: [passenger]
+        )
+    }
 
-        func addPassengers() -> String {
-            Passengers(
-                name: "Aditya J",
-                seatNumber: A2,
-                boardingGroup: 38,
-                hasBoarded: true
+    func addPassenger(_ passenger: Passenger) {
+        passengers.append(passenger)
+    }
+
+    func addPassengers(_ newPassengers: [Passenger]) {
+        passengers.append(contentsOf: newPassengers)
+    }
+
+    @discardableResult
+    func boardPassenger(named name: String) -> Bool {
+        guard let index = passengers.firstIndex(where: { $0.name == name }) else {
+            print("Passenger \(name) was not found.")
+            return false
+        }
+
+        if passengers[index].hasBoarded {
+            print("\(name) has already boarded.")
+            return true
+        }
+
+        passengers[index].hasBoarded = true
+        print("\(name) has boarded the flight.")
+        return true
+    }
+
+    @discardableResult
+    func boardPassengers() -> Bool {
+        for index in passengers.indices {
+            passengers[index].hasBoarded = true
+        }
+
+        print("All passengers have boarded.")
+        return boardingComplete()
+    }
+
+    @discardableResult
+    func BoardPassenger(named name: String) -> Bool {
+        boardPassenger(named: name)
+    }
+
+    func showPassengers() {
+        if passengers.isEmpty {
+            print("There are no passengers on this flight.")
+            return
+        }
+
+        print("Passengers for flight \(flightNumber) to \(destination):")
+        for passenger in passengers {
+            let status = passenger.hasBoarded ? "Boarded" : "Pending"
+            print(
+                "\(passenger.name) | Seat \(passenger.seatNumber) | " +
+                "Group \(passenger.boardingGroup) | \(status)"
             )
         }
+    }
 
-        // BOARD THE PASSENGERS
-        // TODO: Implement passenger boarding logic.
+    func ShowPassengers() {
+        showPassengers()
+    }
 
-        func BoardPassenger() -> String {
-            let board = addPassengers()
+    func showPendingPassengers() {
+        let pendingPassengers = passengers.filter { !$0.hasBoarded }
 
-            if board == true {
-                print("Passenger has boarded the flight")
-            } else {
-                print("Please board the flight")
-            }
-
-            // Display all the passengers
-            func ShowPassengers() -> Bool {
-                addPassengers()
-            }
-
-            // Display passengers who haven't boarded
-            func showPendingPassengers() -> String {
-                ShowPassengers()
-            }
-
-            // Check whether everyone has boarded
-            func boardingComplete() -> Bool {
-                if board == true {
-                    print("Boarding Completed")
-                } else {
-                    return false
-                }
-            }
+        if pendingPassengers.isEmpty {
+            print("There are no passengers waiting to board.")
+            return
         }
+
+        print("Passengers who have not boarded:")
+        for passenger in pendingPassengers {
+            print("\(passenger.name) | Seat \(passenger.seatNumber)")
+        }
+    }
+
+    func boardingComplete() -> Bool {
+        !passengers.isEmpty && passengers.allSatisfy { $0.hasBoarded }
     }
 }

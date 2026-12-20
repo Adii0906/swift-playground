@@ -47,5 +47,3 @@ var postDictionary: [String: PostModel] = [
 
 let mynewitem = postDictionary["abc123"] // Accessing the PostModel associated with the key "abc123" in postDictionary.
 print(mynewitem)
-
-

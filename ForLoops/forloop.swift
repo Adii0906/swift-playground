@@ -44,8 +44,8 @@ print(favoriteLessons)
 for (index, lesson) in alllesson.enumerated(){
     if index==1{
         break
+        // continue
     }
     
     print("index:\(index), title:\(lesson.title), isFav:\(lesson.isFav)")
 }
-

@@ -38,3 +38,14 @@ var orderedUser:[database] = alluser.sorted{user1,user2 in
     return user1.order < user2.order
 }
 print(orderedUser)
+
+var orderedUser2:[database] = alluser.sorted{$0.order < $1.order}
+
+print(orderedUser2)
+
+var userNames:[String] = alluser.map{user in
+    return user.name
+}
+var userNames2:[String] = alluser.map{$0.name}
+
+print(userNames)

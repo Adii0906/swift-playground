@@ -11,3 +11,13 @@ struct employeeModel:EmpolyeehasName{
 protocol EmpolyeehasName{
     let name:String
 }
+
+
+// BASES
+struct contentview:View{
+    var body:some View{
+        Text("Hello World")
+
+    }
+}
+

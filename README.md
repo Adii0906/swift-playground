@@ -21,18 +21,20 @@ I'm learning Swift as part of my preparation for the **Apple Developer Academy**
 
 ## 📈 My Progress
 
-- [ ] Variables and Constants
-- [ ] Data Types
-- [ ] Conditional Statements
-- [ ] Functions
-- [ ] Tuples
-- [ ] Optionals
-- [ ] Object-Oriented Programming
-- [ ] Arrays and Dictionaries
-- [ ] Loops
-- [ ] Error Handling
-- [ ] Closures
-- [ ] Protocols
+- [x] Variables and Constants
+- [x] Data Types
+- [x] Conditional Statements
+- [x] Functions
+- [x] Tuples
+- [x] Optionals
+- [x] Object-Oriented Programming
+- [x] Arrays and Dictionaries
+- [x] Loops
+- [x] Error Handling
+- [x] Closures
+- [x] Protocols
+
+**Swift basics playlist: Completed**
 
 ## 📁 Repository Structure
 
